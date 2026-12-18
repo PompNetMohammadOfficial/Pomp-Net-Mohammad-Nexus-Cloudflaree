@@ -124,9 +124,16 @@ async function deployWorkerToCloudflare(accountId, apiToken, workerName, code) {
     );
 }
 
+// Track initialized bindings without mutating Cloudflare's read-only env object.
+const d1InitializedEnvs = new WeakSet();
 async function d1Init(env) {
-    if(env.IOT_DB && !env.IOT_DB_INITIALIZED) {
-        try { await env.IOT_DB.prepare("CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT)").run(); env.IOT_DB_INITIALIZED = true; } catch(e) { env.IOT_DB_INITIALIZED = true; }
+    if (!env || !env.IOT_DB || d1InitializedEnvs.has(env)) return;
+    try {
+        await env.IOT_DB.prepare("CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT)").run();
+        d1InitializedEnvs.add(env);
+    } catch (error) {
+        console.error("POMP_NET_D1_INIT_FAILED", error?.stack || error);
+        throw error;
     }
 }
 async function d1Get(env, key) {
