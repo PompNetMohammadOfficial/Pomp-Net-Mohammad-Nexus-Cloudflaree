@@ -30,21 +30,29 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
 
-      - name: Verify live Worker runtime and D1
+      - name: Capture Cloudflare runtime exception details and verify D1
         shell: bash
         env:
           WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          npx wrangler tail pomp-net-mohammad --format json > worker-tail.log 2>&1 &
+          TAIL_PID=$!
+          trap 'kill "$TAIL_PID" 2>/dev/null || true' EXIT
+          sleep 8
+          HTTP_CODE=000
           for attempt in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --max-time 20 "$WORKER_URL/__pompnet_health" -o health.json; then
-              break
-            fi
-            if [ "$attempt" -eq 6 ]; then
-              echo "Live Worker health check failed after deployment."
-              exit 1
-            fi
-            sleep 10
+            HTTP_CODE=$(curl --silent --show-error --max-time 20 -o health.json -w '%{http_code}' "$WORKER_URL/__pompnet_health" || true)
+            if [ "$HTTP_CODE" = "200" ]; then break; fi
+            sleep 5
           done
-          cat health.json
+          echo "Health probe HTTP status: $HTTP_CODE"
+          echo "Health probe response:"
+          cat health.json 2>/dev/null || true
+          sleep 3
+          kill "$TAIL_PID" 2>/dev/null || true
+          wait "$TAIL_PID" 2>/dev/null || true
+          echo "Cloudflare runtime tail:"
+          cat worker-tail.log
+          if [ "$HTTP_CODE" != "200" ]; then exit 1; fi
           node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("health.json","utf8")); if(x.ok!==true || x.database!=="connected" || x.kv_store!=="ready") process.exit(1);'
