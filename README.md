@@ -372,6 +372,6 @@ This project is licensed under the **MIT License**. See the [LICENSE](./LICENSE)
 
 Made with ❤️ by the Open Source Community
 
-[⭐ Star this repo](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree) · [🐛 Report a bug](https://github.com/itsyebekhe/Pomp-Net-Mohammad-Nexus-Cloudflaree/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
+[⭐ Star this repo](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree) · [🐛 Report a bug](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
 
 </div>
