@@ -1,4 +1,5 @@
 name: POMP NET MOHAMMAD Cloudflare Deploy
+# Deploy and verify the original Nahan-compatible Worker runtime.
 
 on:
   push:
