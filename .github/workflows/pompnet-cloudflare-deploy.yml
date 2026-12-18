@@ -28,3 +28,22 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+
+      - name: Verify live Worker runtime and D1
+        shell: bash
+        env:
+          WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --max-time 20 "$WORKER_URL/__pompnet_health" -o health.json; then
+              break
+            fi
+            if [ "$attempt" -eq 6 ]; then
+              echo "Live Worker health check failed after deployment."
+              exit 1
+            fi
+            sleep 10
+          done
+          cat health.json
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("health.json","utf8")); if(x.ok!==true || x.database!=="connected" || x.kv_store!=="ready") process.exit(1);'
