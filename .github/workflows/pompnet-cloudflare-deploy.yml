@@ -23,6 +23,25 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate Worker syntax
         run: node --check _worker.js
+      - name: Preflight Worker startup locally before production deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to /tmp/pompnet-wrangler-state > /tmp/pompnet-local-worker.log 2>&1 &
+          DEV_PID=$!
+          trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
+          CODE=000
+          for attempt in $(seq 1 30); do
+            CODE=$(curl --silent --show-error --max-time 2 -o /tmp/pompnet-local-health.json -w '%{http_code}' http://127.0.0.1:8787/__pompnet_health 2>/dev/null || true)
+            if [ "$CODE" = "200" ]; then break; fi
+            if ! kill -0 "$DEV_PID" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          echo "Local Worker health HTTP status: $CODE"
+          cat /tmp/pompnet-local-health.json 2>/dev/null || true
+          echo "===== Local Worker startup log ====="
+          cat /tmp/pompnet-local-worker.log
+          test "$CODE" = "200"
       - name: Deploy Worker and configured D1 binding
         uses: cloudflare/wrangler-action@v4
         with:
