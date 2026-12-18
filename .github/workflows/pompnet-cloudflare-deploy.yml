@@ -33,6 +33,7 @@ jobs:
       - name: Capture Worker exception logs for 1101 diagnosis
         shell: bash
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
         run: |
           set +e
