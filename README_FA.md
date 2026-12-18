@@ -4,11 +4,11 @@
 
 ### قدرتمندترین دروازه بدون سرور روی Cloudflare Workers
 
-**پمپ نت محمد** (به معنای *پپمپ نت محمد/مخفی*) یک پروکسی معکوس امن، سبک و قابل سفارشی‌سازی است که به طور کامل روی Edge اجرا می‌شود. این پروژه Worker کلودفلر شما را به یک دروازه قدرتمند و مبهم با پشتیبانی از پروتکل‌های **VLESS** و **Trojan** تبدیل می‌کند که از طریق یک داشبورد زیبا و خودکفا مدیریت می‌شود.
+**پمپ نت محمد** (به معنای *پمپ نت محمد*) یک پروکسی معکوس امن، سبک و قابل سفارشی‌سازی است که به طور کامل روی Edge اجرا می‌شود. این پروژه Worker کلودفلر شما را به یک دروازه قدرتمند و مبهم با پشتیبانی از پروتکل‌های **VLESS** و **Trojan** تبدیل می‌کند که از طریق یک داشبورد زیبا و خودکفا مدیریت می‌شود.
 
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
-[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/itsyebekhe/POMP NET MOHAMMAD/blob/main/_worker.js)
+[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js)
 
 > 🌐 [English Version / نسخه انگلیسی](./README.md)
 
@@ -108,7 +108,7 @@
 4. روی **Deploy** کلیک کنید تا Worker با کد placeholder ساخته شود.
 5. در صفحه تأیید، روی **Edit code** کلیک کنید تا ویرایشگر آنلاین باز شود.
 6. تمام کد placeholder موجود را انتخاب کرده و **حذف کنید**.
-7. در مخزن پمپ نت محمد، فایل [`_worker.js`](https://github.com/itsyebekhe/POMP NET MOHAMMAD/blob/main/_worker.js) را باز کنید.
+7. در مخزن پمپ نت محمد، فایل [`_worker.js`](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js) را باز کنید.
 8. روی **Raw** کلیک کنید، سپس تمام محتوا را انتخاب و کپی کنید.
 9. کد کپی‌شده را در ویرایشگر Cloudflare پیست کنید.
 10. روی **Save and Deploy** کلیک کنید.
@@ -368,7 +368,7 @@ POMP NET MOHAMMAD/
 
 ساخته شده با ❤️ توسط جامعه متن‌باز
 
-[⭐ ستاره بدهید](https://github.com/itsyebekhe/POMP NET MOHAMMAD) · [🐛 گزارش خطا](https://github.com/itsyebekhe/POMP NET MOHAMMAD/issues) · [🌐 نسخه انگلیسی](./README.md)
+[⭐ ستاره بدهید](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree) · [🐛 گزارش خطا](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/issues) · [🌐 نسخه انگلیسی](./README.md)
 
 </div>
 
