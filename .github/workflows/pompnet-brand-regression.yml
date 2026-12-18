@@ -29,7 +29,7 @@ jobs:
           const worker = fs.readFileSync('_worker.js', 'utf8');
           const wrangler = fs.readFileSync('wrangler.toml', 'utf8');
           const start = worker.indexOf('function getDashboardUI(hasDB)');
-          const end = worker.indexOf('let sysConfigLoading = null;', start);
+          const end = worker.length;
           assert(start >= 0 && end > start, 'Dashboard UI template must exist');
           const ui = worker.slice(start, end);
           for (const oldBrand of ['Nahan Gateway', 'دروازه نهان', 'خوش آمدید']) {
