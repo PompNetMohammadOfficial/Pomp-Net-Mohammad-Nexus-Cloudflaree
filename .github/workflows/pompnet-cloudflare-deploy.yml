@@ -34,6 +34,8 @@ jobs:
         shell: bash
         env:
           WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -uo pipefail
           npx wrangler tail pomp-net-mohammad --format json > worker-tail.log 2>&1 &
