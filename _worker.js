@@ -309,6 +309,26 @@ function trackUsage(uuid, bytes, env, ctx) {
 export default {
     async fetch(request, env, ctx) {
         try {
+            // Non-destructive runtime probe: validates the deployed Worker and its D1 binding.
+            if (new URL(request.url).pathname === "/__pompnet_health") {
+                try {
+                    if (!env.IOT_DB) {
+                        return Response.json({ ok: false, worker: "POMP NET MOHAMMAD", database: "missing" }, { status: 503 });
+                    }
+                    await env.IOT_DB.prepare("CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT)").run();
+                    const probe = await env.IOT_DB.prepare("SELECT COUNT(*) AS rows FROM kv_store").first();
+                    return Response.json({
+                        ok: true,
+                        worker: "POMP NET MOHAMMAD",
+                        database: "connected",
+                        kv_store: "ready",
+                        stored_keys: Number(probe?.rows || 0)
+                    }, { headers: { "Cache-Control": "no-store" } });
+                } catch (healthError) {
+                    console.error("POMP_NET_HEALTH_CHECK_FAILED", healthError?.stack || healthError);
+                    return Response.json({ ok: false, worker: "POMP NET MOHAMMAD", database: "error" }, { status: 503 });
+                }
+            }
             if (!isolateStartTime) isolateStartTime = Date.now();
             await loadSysConfig(env);
             activeDeviceId = sysConfig.deviceId || generateHardwareId(sysConfig.apiRoute);
