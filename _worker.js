@@ -315,6 +315,7 @@ function trackUsage(uuid, bytes, env, ctx) {
 
 export default {
     async fetch(request, env, ctx) {
+        console.log("POMP_NET_FETCH_ENTERED", new URL(request.url).pathname);
         try {
             // Runtime-only probe: deliberately avoids D1 to isolate Worker execution.
             if (new URL(request.url).pathname === "/__pompnet_health") {
