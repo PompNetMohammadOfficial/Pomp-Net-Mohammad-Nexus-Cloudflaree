@@ -74,7 +74,7 @@
                 <section id="intro" class="space-y-4">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">معرفی پروژه پمپ نت محمد</h2>
                     <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed text-justify">
-                        پروژه <strong>پمپ نت محمد (Nahan)</strong> یک راهکار توزیع ترافیک و پروکسی معکوس بدون سرور (Serverless) در بستر کلودفلر است. در این ساختار بدون نیاز به تهیه سرور مجازی شخصی (VPS)، با استفاده از معماری لبه کلودفلر و پایگاه داده با کارایی بالای SQLite D1، ترافیک شبکه‌ی کاربران به صورتی همگام و ایمن در بستر اینترنت هدایت می‌شود.
+                        پروژه <strong>پمپ نت محمد</strong> یک راهکار توزیع ترافیک و پروکسی معکوس بدون سرور (Serverless) در بستر کلودفلر است. در این ساختار بدون نیاز به تهیه سرور مجازی شخصی (VPS)، با استفاده از معماری لبه کلودفلر و پایگاه داده با کارایی بالای SQLite D1، ترافیک شبکه‌ی کاربران به صورتی همگام و ایمن در بستر اینترنت هدایت می‌شود.
                     </p>
                 </section>
 
@@ -470,8 +470,8 @@
                     const bindingsArr = Array.from(bindingNames);
                     
                     if (cleanCode.includes('export default')) {
-                        cleanCode = cleanCode.replace(/export\s+default\s+/, 'const _0xNahanModule = ');
-                        cleanCode += '\nreturn _0xNahanModule;';
+                        cleanCode = cleanCode.replace(/export\s+default\s+/, 'const _0xPompNetModule = ');
+                        cleanCode += '\nreturn _0xPompNetModule;';
                     } else {
                         cleanCode += '\nreturn undefined;';
                     }
