@@ -51,9 +51,9 @@ const SYSTEM_DEFAULTS = {
     cfWorkerName: "",
     isPaused: false,
     silentAlerts: false,
-    githubRepo: "itsyebekhe/nahan",
+    githubRepo: "PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree",
     nameStrategy: "default",
-    namePrefix: "Core",
+    namePrefix: "⚡ POMP NET MOHAMMAD",
     tgBotLang: "fa",
     users: [],
     subUserAgent: "",
@@ -236,7 +236,7 @@ function isAuthorized(request, data) {
 
 function generateApiKey(name) {
     const id = crypto.randomUUID();
-    const raw = `nahan_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    const raw = `pompnet_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
     const key = raw;
     return { id, name: name || "Unnamed Key", key, createdAt: Date.now(), lastUsed: null };
 }
@@ -1823,7 +1823,7 @@ async function handleSyncPanel(request, env, ctx) {
 
 const botI18n = {
     en: {
-        welcome: "🤖 **Welcome to Nahan Gateway Bot**\nSelect your option below to manage your system:",
+        welcome: "🤖 **Welcome to POMP NET MOHAMMAD Bot**\nSelect your option below to manage your system:",
         status: "System Status",
         users: "Subscribers",
         metrics: "Gateway Health",
@@ -2883,7 +2883,7 @@ async function handleTelegramWebhook(request, env, hostName, ctx) {
                     const cleanTxt = sysConfig.cleanIps ? sysConfig.cleanIps.substring(0, 40) + (sysConfig.cleanIps.length > 40 ? '...' : '') : '—';
                     const nodesTxt = sysConfig.slaveNodes ? sysConfig.slaveNodes.substring(0, 40) + (sysConfig.slaveNodes.length > 40 ? '...' : '') : '—';
                     const strategyTxt = sysConfig.nameStrategy || 'default';
-                    const prefixTxt = sysConfig.namePrefix || 'Core';
+                    const prefixTxt = sysConfig.namePrefix || '⚡ POMP NET MOHAMMAD';
                     const maintenanceTxt = sysConfig.maintenanceHost ? sysConfig.maintenanceHost.substring(0, 30) + '...' : '—';
                     let text = `🔧 **${t("tg_adv_settings")}**\n━━━━━━━━━━━━━━━━\n`;
                     text += `🧹 ${t("tg_clean_ips")}: \`${cleanTxt}\`\n`;
@@ -3979,7 +3979,7 @@ async function resolveUserProxyIpGeo(user) {
 }
 
 function getConfigName(type, profileName, port, hostName, ip, proxyIp = null, configIndex = 0, ipName = '') {
-    let prefix = sysConfig.namePrefix || "Core";
+    let prefix = sysConfig.namePrefix || "⚡ POMP NET MOHAMMAD";
     let strategy = sysConfig.nameStrategy || "default";
     let cleanName = profileName === "Default" ? "" : `-${profileName}`;
     let typeLab = type === "alpha" ? "V" : "T";
@@ -4023,7 +4023,7 @@ function getConfigName(type, profileName, port, hostName, ip, proxyIp = null, co
     }
 
     else { // "default"
-        return `${typeLab}-Core-${port}${cleanName}`;
+        return `⚡ POMP NET MOHAMMAD ${typeLab}-${port}${cleanName}`;
     }
 }
 
@@ -5092,11 +5092,11 @@ function getDashboardUI(hasDB) {
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
       <meta name="mobile-web-app-capable" content="yes">
       <meta name="theme-color" content="#0d1117">
-      <meta name="apple-mobile-web-app-title" content="Nahan">
+      <meta name="apple-mobile-web-app-title" content="POMP NET MOHAMMAD">
       <meta name="format-detection" content="telephone=no">
       <meta name="msapplication-tap-highlight" content="no">
       <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>">
-      <title>Nahan Gateway</title>
+      <title>POMP NET MOHAMMAD</title>
       <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
       <script src="https://cdn.tailwindcss.com"></script>
       <script>
@@ -5432,6 +5432,46 @@ function getDashboardUI(hasDB) {
           @media (max-width: 767px) {
               ::-webkit-scrollbar { width: 0; height: 0; }
           }
+
+      /* POMP NET MOHAMMAD premium obsidian / sapphire / neon-violet skin */
+      :root {
+        --accent:#2563eb; --accent-light:rgba(37,99,235,.14);
+        --accent-border:rgba(139,92,246,.34); --accent-hover:#7c3aed;
+        --btn-primary-bg:linear-gradient(110deg,#2563eb,#7c3aed);
+        --btn-primary-hover:linear-gradient(110deg,#1d4ed8,#6d28d9);
+        --bg-primary:#05060b; --bg-card:rgba(9,12,24,.94);
+        --bg-card-inner:rgba(12,17,34,.82); --bg-input:#070b16;
+        --border-card:rgba(139,92,246,.30); --border-inner:rgba(96,165,250,.16);
+        --text-primary:#eef2ff; --text-secondary:#b6c2d6;
+        --modal-card:#0b1020; --modal-bg:rgba(0,0,0,.78);
+      }
+      .dark {
+        --bg-primary:#05060b !important;
+        --bg-card:rgba(9,12,24,.94) !important;
+        --bg-card-inner:rgba(12,17,34,.82) !important;
+        --bg-input:#070b16 !important;
+        --border-card:rgba(139,92,246,.34) !important;
+        --border-inner:rgba(96,165,250,.18) !important;
+        --accent:#60a5fa !important;
+        --accent-light:rgba(37,99,235,.16) !important;
+        --accent-border:rgba(139,92,246,.42) !important;
+        --accent-hover:#8b5cf6 !important;
+        --btn-primary-bg:linear-gradient(110deg,#2563eb,#7c3aed) !important;
+        --btn-primary-hover:linear-gradient(110deg,#1d4ed8,#6d28d9) !important;
+        --modal-card:#0b1020 !important;
+      }
+      body { background:
+        radial-gradient(ellipse at 12% 0%,rgba(37,99,235,.14),transparent 42%),
+        radial-gradient(ellipse at 88% 12%,rgba(124,58,237,.16),transparent 40%),
+        #05060b !important; color:#eef2ff !important; }
+      .card-main { border-radius:18px !important; box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035) !important; }
+      .card-inner,.input-field { border-radius:13px !important; }
+      .btn-primary { background:linear-gradient(110deg,#2563eb,#7c3aed) !important; border:1px solid rgba(167,139,250,.32) !important; box-shadow:0 8px 24px rgba(37,99,235,.18) !important; }
+      .btn-primary:hover { filter:brightness(1.12); transform:translateY(-1px); }
+      .nav-item.active { background:linear-gradient(100deg,rgba(37,99,235,.18),rgba(124,58,237,.16)) !important; border:1px solid rgba(139,92,246,.28) !important; color:#dbeafe !important; }
+      input:focus,select:focus,textarea:focus { outline:none !important; border-color:#8b5cf6 !important; box-shadow:0 0 0 3px rgba(139,92,246,.14) !important; }
+      .lock-pulse::before,.lock-pulse::after { border-color:rgba(139,92,246,.48) !important; }
+      @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
       </style>
   </head>
   <body class="text-slate-800 dark:text-slate-200 h-[100dvh] flex flex-col md:flex-row overflow-hidden selection:bg-primary selection:text-white transition-colors duration-300 bg-slate-50 dark:bg-darkbg">
@@ -5439,7 +5479,7 @@ function getDashboardUI(hasDB) {
       <!-- Global Controls -->
       <div class="fixed top-4 end-4 md:top-5 md:end-5 flex items-center gap-2 z-50">
           <span id="top-version-badge" class="hidden md:inline-block px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#818cf8;">v${CURRENT_VERSION}</span>
-          <a href="https://github.com/itsyebekhe/nahan" id="github-link-btn" target="_blank" class="hidden md:inline-flex btn-top-bar p-2 rounded-xl transition-all" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;">
+          <a href="https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree" id="github-link-btn" target="_blank" class="hidden md:inline-flex btn-top-bar p-2 rounded-xl transition-all" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
           </a>
           <button onclick="toggleLang()" id="lang-toggle" class="btn-top-bar px-3 py-1.5 rounded-xl text-sm font-bold transition-all" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;">EN</button>
@@ -5470,7 +5510,7 @@ function getDashboardUI(hasDB) {
                           <svg class="w-9 h-9" style="color:#a5b4fc" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                       </div>
                   </div>
-                  <h2 class="text-3xl font-black" style="color:#f1f5f9;" data-i18n="title">Nahan Gateway</h2>
+                  <h2 class="text-3xl font-black" style="color:#f1f5f9;" data-i18n="title">POMP NET MOHAMMAD</h2>
                   <p class="text-sm mt-2" style="color:#64748b;">Sign in to manage your gateway</p>
               </div>
               <div class="rounded-3xl p-px" style="background:linear-gradient(145deg,rgba(99,102,241,0.45),rgba(99,102,241,0.08) 50%,rgba(139,92,246,0.3));box-shadow:0 25px 60px rgba(0,0,0,0.5);">
@@ -5511,7 +5551,7 @@ function getDashboardUI(hasDB) {
               <div class="flex items-center p-6 border-b border-slate-100 dark:border-darkborder/50">
                   <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-primary flex items-center justify-center me-3 shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
                   <div class="flex flex-col">
-                      <h1 class="font-black text-xl leading-none" data-i18n="title">Nahan</h1>
+                      <h1 class="font-black text-xl leading-none" data-i18n="title">POMP NET MOHAMMAD</h1>
                       <span id="app-version" class="text-[10px] font-mono text-slate-400 mt-1 font-semibold">v${CURRENT_VERSION}</span>
                   </div>
               </div>
@@ -5611,7 +5651,7 @@ function getDashboardUI(hasDB) {
                           </div>
                           <div id="update-deploy-status" class="hidden w-full mt-3 p-3 rounded-xl text-sm font-bold text-center"></div>
                           <div class="w-full mt-2 text-center">
-                              <a id="update-github-link" href="https://github.com/itsyebekhe/nahan" target="_blank" class="text-xs text-slate-400 hover:text-amber-500 transition-colors underline" data-i18n="view_github">View on GitHub</a>
+                              <a id="update-github-link" href="https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree" target="_blank" class="text-xs text-slate-400 hover:text-amber-500 transition-colors underline" data-i18n="view_github">View on GitHub</a>
                           </div>
                       </div>
 
@@ -5909,7 +5949,7 @@ function getDashboardUI(hasDB) {
                               </div>
                               <div class="space-y-1 md:col-span-2">
                                   <label class="block text-sm font-bold text-slate-600 dark:text-slate-300 ms-1" data-i18n="lbl_github_repo">GitHub Update Repository</label>
-                                  <input type="text" id="cfg-github-repo" placeholder="itsyebekhe/nahan" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm">
+                                  <input type="text" id="cfg-github-repo" placeholder="PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm">
                                   <div class="flex justify-start items-center gap-2 mt-2">
                                       <button type="button" onclick="triggerManualRedeploy()" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold rounded-lg transition-colors border border-primary/20">
                                           🔄 <span data-i18n="btn_redeploy_force">Force Redeploy / Switch Format</span>
@@ -6199,7 +6239,7 @@ function getDashboardUI(hasDB) {
                                       </div>
                                       <div>
                                           <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="add_node_apikey">API Key</label>
-                                          <input type="password" id="add-node-apikey" placeholder="nahan_..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono pe-12">
+                                          <input type="password" id="add-node-apikey" placeholder="pompnet_..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono pe-12">
                                           <button type="button" onclick="const n=document.getElementById('add-node-apikey');n.type=n.type==='password'?'text':'password'" class="absolute end-14 mt-[-36px] px-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">👁️</button>
                                       </div>
                                   </div>
@@ -6270,7 +6310,7 @@ function getDashboardUI(hasDB) {
                                       </div>
                                       <div class="space-y-1">
                                           <label class="block text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="lbl_cf_worker">CF Worker Script Name</label>
-                                          <input type="text" id="cfg-cf-worker" placeholder="e.g. nahan" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono">
+                                          <input type="text" id="cfg-cf-worker" placeholder="e.g. pomp-net-mohammad" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm font-mono">
                                           <p class="text-xs text-slate-400" data-i18n="desc_cf_worker">Required for in-panel updates. The script name shown in your Cloudflare Workers dashboard.</p>
                                       </div>
                                       <p class="text-xs text-slate-400" data-i18n="desc_cf_api">Optional: Monitor Worker free usage limits (100k/day). Needs Account Analytics Read permission.</p>
@@ -7725,7 +7765,7 @@ function getDashboardUI(hasDB) {
               const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
               const dlAnchor = document.createElement('a');
               dlAnchor.setAttribute("href", dataStr);
-              dlAnchor.setAttribute("download", "nahan-gateway-config.json");
+              dlAnchor.setAttribute("download", "pomp-net-mohammad-config.json");
               document.body.appendChild(dlAnchor);
               dlAnchor.click();
               dlAnchor.remove();
@@ -7904,9 +7944,9 @@ function getDashboardUI(hasDB) {
                       document.getElementById('cfg-cf-worker').value = conf.cfWorkerName || '';
                       document.getElementById('cfg-pause').checked = conf.isPaused || false;
                       document.getElementById('cfg-silent').checked = conf.silentAlerts || false;
-                      document.getElementById('cfg-github-repo').value = conf.githubRepo || 'itsyebekhe/nahan';
+                      document.getElementById('cfg-github-repo').value = conf.githubRepo || 'PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree';
                       document.getElementById('cfg-name-strategy').value = conf.nameStrategy || 'default';
-                      document.getElementById('cfg-name-prefix').value = conf.namePrefix || 'Core';
+                      document.getElementById('cfg-name-prefix').value = conf.namePrefix || '⚡ POMP NET MOHAMMAD';
                       document.getElementById('cfg-sub-ua').value = conf.subUserAgent || '';
                       document.getElementById('cfg-custom-panel-url').value = conf.customPanelUrl || '';
                       renderFakeConfigs(conf.fakeConfigs || [
@@ -8909,7 +8949,7 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
                           if (autoRadio) autoRadio.checked = true;
                           doUpdate();
                       } else {
-                          showUpdateBanner((document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'itsyebekhe/nahan').replace('https://github.com/', '').replace('http://github.com/', '').trim(), data.latest);
+                          showUpdateBanner((document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree').replace('https://github.com/', '').replace('http://github.com/', '').trim(), data.latest);
                       }
                   }
                   if (data.success && !data.canDeploy) {
@@ -8946,7 +8986,7 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
 
               let latestCode = null;
               try {
-                  const repo = (document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'itsyebekhe/nahan').replace('https://github.com/', '').replace('http://github.com/', '').trim();
+                  const repo = (document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree').replace('https://github.com/', '').replace('http://github.com/', '').trim();
                   if (statusEl) statusEl.textContent = '📥 ' + (lang === 'fa' ? 'در حال دریافت کد از مخزن گیت‌هاب...' : 'Fetching latest code from GitHub...');
                   const fetchRes = await fetch('https://raw.githubusercontent.com/' + repo + '/main/_worker.js');
                   if (!fetchRes.ok) throw new Error('HTTP ' + fetchRes.status);
@@ -9022,7 +9062,7 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
                   window._updateData = { latest: CURRENT_VERSION, updateAvailable: false };
               }
               
-              const repo = (document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'itsyebekhe/nahan').replace('https://github.com/', '').replace('http://github.com/', '').trim();
+              const repo = (document.getElementById('cfg-github-repo')?.value || window.nahanConfig?.githubRepo || 'PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree').replace('https://github.com/', '').replace('http://github.com/', '').trim();
               
               showUpdateBanner(repo, CURRENT_VERSION);
               
