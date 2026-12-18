@@ -6,7 +6,7 @@
 
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
-[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/itsyebekhe/POMP NET MOHAMMAD/blob/main/_worker.js)
+[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js)
 
 > 🇮🇷 [نسخه فارسی / Persian Version](./README_FA.md)
 
@@ -115,7 +115,7 @@ POMP NET MOHAMMAD stores all configuration in a Cloudflare D1 SQLite database. Y
 4. Click **Deploy** to create the worker with placeholder code.
 5. On the confirmation screen, click **Edit code** to open the online editor.
 6. Select all existing placeholder code and **delete it**.
-7. Open the POMP NET MOHAMMAD repository and go to [`_worker.js`](https://github.com/itsyebekhe/POMP NET MOHAMMAD/blob/main/_worker.js).
+7. Open the POMP NET MOHAMMAD repository and go to [`_worker.js`](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js).
 8. Click **Raw**, then select all and copy the full contents.
 9. Paste the copied code into the Cloudflare editor.
 10. Click **Save and Deploy**.
@@ -146,7 +146,7 @@ This step connects your D1 database to the worker so POMP NET MOHAMMAD can read 
 
 1. From your worker's overview page, copy the worker URL — it looks like:
    ```
-   https://POMP NET MOHAMMAD-core.<your-subdomain>.workers.dev
+   https://pomp-net-mohammad-core.<your-subdomain>.workers.dev
    ```
 2. In a browser, navigate to:
    ```
@@ -314,7 +314,7 @@ After adjusting anything in **System** or **Advanced**:
 ## 📁 File Structure
 
 ```
-POMP NET MOHAMMAD/
+Pomp-Net-Mohammad-Nexus-Cloudflaree/
 ├── _worker.js       # Main Cloudflare Worker script (the entire gateway)
 ├── HELP.md          # English dashboard walkthrough
 ├── HELP_FA.md       # Persian (فارسی) dashboard walkthrough
@@ -372,6 +372,6 @@ This project is licensed under the **MIT License**. See the [LICENSE](./LICENSE)
 
 Made with ❤️ by the Open Source Community
 
-[⭐ Star this repo](https://github.com/itsyebekhe/POMP NET MOHAMMAD) · [🐛 Report a bug](https://github.com/itsyebekhe/POMP NET MOHAMMAD/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
+[⭐ Star this repo](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree) · [🐛 Report a bug](https://github.com/itsyebekhe/Pomp-Net-Mohammad-Nexus-Cloudflaree/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
 
 </div>
