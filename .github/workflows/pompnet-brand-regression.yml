@@ -45,6 +45,7 @@ jobs:
           assert(worker.includes('IOT_DB'), 'Nahan-compatible D1 binding missing');
           assert(wrangler.includes('name = "pomp-net-mohammad"'), 'Worker deployment name is not POMP NET MOHAMMAD');
           assert(wrangler.includes('main = "_worker.js"'), 'Wrangler entrypoint must point at the actual Worker file');
+assert(wrangler.includes('binding = "IOT_DB"') && wrangler.includes('database_name = "iot_db"'), 'Wrangler D1 name and binding must match the documented setup');
           console.log('PASS: Worker syntax, POMP NET branding, config naming, subscriber portal, and D1 integration markers.');
           if (wrangler.includes('YOUR_D1_DATABASE_ID_HERE')) {
             console.log('NOTICE: D1 database ID is still a placeholder; live deployment is intentionally not claimed.');
