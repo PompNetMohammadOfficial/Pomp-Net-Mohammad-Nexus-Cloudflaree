@@ -309,24 +309,24 @@ function trackUsage(uuid, bytes, env, ctx) {
 export default {
     async fetch(request, env, ctx) {
         try {
-            // Non-destructive runtime probe: validates the deployed Worker and its D1 binding.
+            // Runtime-only probe: deliberately avoids D1 to isolate Worker execution.
             if (new URL(request.url).pathname === "/__pompnet_health") {
+                return new Response(JSON.stringify({
+                    ok: true,
+                    worker: "POMP NET MOHAMMAD",
+                    runtime: "alive"
+                }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+            }
+            // Separate non-destructive D1 probe, isolated from the main panel routes.
+            if (new URL(request.url).pathname === "/__pompnet_db_health") {
                 try {
-                    if (!env.IOT_DB) {
-                        return new Response(JSON.stringify({ ok: false, worker: "POMP NET MOHAMMAD", database: "missing" }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
-                    }
+                    if (!env.IOT_DB) throw new Error("IOT_DB binding missing");
                     await env.IOT_DB.prepare("CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT)").run();
                     const probe = await env.IOT_DB.prepare("SELECT COUNT(*) AS rows FROM kv_store").first();
-                    return new Response(JSON.stringify({
-                        ok: true,
-                        worker: "POMP NET MOHAMMAD",
-                        database: "connected",
-                        kv_store: "ready",
-                        stored_keys: Number(probe?.rows || 0)
-                    }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+                    return new Response(JSON.stringify({ ok: true, database: "connected", kv_store: "ready", stored_keys: Number(probe?.rows || 0) }), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
                 } catch (healthError) {
-                    console.error("POMP_NET_HEALTH_CHECK_FAILED", healthError?.stack || healthError);
-                    return new Response(JSON.stringify({ ok: false, worker: "POMP NET MOHAMMAD", database: "error" }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+                    console.error("POMP_NET_DB_HEALTH_CHECK_FAILED", healthError?.stack || healthError);
+                    return new Response(JSON.stringify({ ok: false, database: "error", message: String(healthError?.message || healthError) }), { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
                 }
             }
             if (!isolateStartTime) isolateStartTime = Date.now();
