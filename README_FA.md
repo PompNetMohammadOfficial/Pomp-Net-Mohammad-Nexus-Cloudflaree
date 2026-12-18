@@ -139,7 +139,7 @@
 
 1. از صفحه اصلی Worker آدرس URL آن را کپی کنید — شبیه این است:
    ```
-   https://POMP NET MOHAMMAD-core.<your-subdomain>.workers.dev
+   https://pomp-net-mohammad-core.<your-subdomain>.workers.dev
    ```
 2. در مرورگر به آدرس زیر بروید:
    ```
