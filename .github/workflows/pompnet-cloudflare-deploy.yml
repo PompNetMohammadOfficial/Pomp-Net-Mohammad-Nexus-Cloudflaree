@@ -44,17 +44,25 @@ jobs:
           sleep 8
           HTTP_CODE=000
           for attempt in 1 2 3 4 5 6; do
-            HTTP_CODE=$(curl --silent --show-error --max-time 20 -o health.json -w '%{http_code}' "$WORKER_URL/__pompnet_health" || true)
+            HTTP_CODE=$(curl --silent --show-error --max-time 20 -o runtime.json -w '%{http_code}' "$WORKER_URL/__pompnet_health" || true)
             if [ "$HTTP_CODE" = "200" ]; then break; fi
             sleep 5
           done
-          echo "Health probe HTTP status: $HTTP_CODE"
-          echo "Health probe response:"
-          cat health.json 2>/dev/null || true
+          echo "Runtime probe HTTP status: $HTTP_CODE"
+          cat runtime.json 2>/dev/null || true
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "Cloudflare runtime tail:"
+            cat worker-tail.log
+            exit 1
+          fi
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("runtime.json","utf8")); if(x.ok!==true || x.runtime!=="alive") process.exit(1);'
+          DB_CODE=$(curl --silent --show-error --max-time 20 -o db-health.json -w '%{http_code}' "$WORKER_URL/__pompnet_db_health" || true)
+          echo "D1 probe HTTP status: $DB_CODE"
+          cat db-health.json 2>/dev/null || true
           sleep 3
           kill "$TAIL_PID" 2>/dev/null || true
           wait "$TAIL_PID" 2>/dev/null || true
           echo "Cloudflare runtime tail:"
           cat worker-tail.log
-          if [ "$HTTP_CODE" != "200" ]; then exit 1; fi
-          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("health.json","utf8")); if(x.ok!==true || x.database!=="connected" || x.kv_store!=="ready") process.exit(1);'
+          if [ "$DB_CODE" != "200" ]; then exit 1; fi
+          node -e 'const fs=require("fs"); const x=JSON.parse(fs.readFileSync("db-health.json","utf8")); if(x.ok!==true || x.database!=="connected" || x.kv_store!=="ready") process.exit(1);'
