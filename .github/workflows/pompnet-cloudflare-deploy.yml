@@ -30,6 +30,22 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
 
+      - name: Capture Worker exception logs for 1101 diagnosis
+        shell: bash
+        env:
+          WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
+        run: |
+          set +e
+          timeout 18s npx wrangler tail pomp-net-mohammad --format json > worker-tail.log 2>&1 &
+          TAIL_PID=$!
+          sleep 3
+          curl --silent --show-error --max-time 8 "$WORKER_URL/__pompnet_health" -o /tmp/pompnet-runtime-probe.txt
+          sleep 3
+          kill "$TAIL_PID" 2>/dev/null || true
+          wait "$TAIL_PID" 2>/dev/null || true
+          echo "===== Cloudflare Worker tail diagnostics ====="
+          cat worker-tail.log || true
+
       - name: Verify Worker runtime and D1 independently
         shell: bash
         env:
