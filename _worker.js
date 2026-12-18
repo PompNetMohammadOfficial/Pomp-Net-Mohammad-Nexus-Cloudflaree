@@ -1098,6 +1098,18 @@ async function loadSysConfig(env) {
             if (!sysConfigLoading) {
                 sysConfigLoading = d1Get(env, "sys_config").then(stored => {
                     sysConfig = { ...SYSTEM_DEFAULTS, ...(stored ? JSON.parse(stored) : null) };
+                    let migratedBrandSettings = false;
+                    if (sysConfig.namePrefix === "Core") {
+                        sysConfig.namePrefix = "⚡ POMP NET MOHAMMAD";
+                        migratedBrandSettings = true;
+                    }
+                    if (sysConfig.githubRepo === "itsyebekhe/nahan") {
+                        sysConfig.githubRepo = "PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree";
+                        migratedBrandSettings = true;
+                    }
+                    if (migratedBrandSettings) {
+                        d1Put(env, "sys_config", JSON.stringify(sysConfig)).catch(() => {});
+                    }
                     sysConfigCacheTime = Date.now();
                 }).catch(() => {
                     sysConfig = { ...SYSTEM_DEFAULTS };
@@ -1494,7 +1506,7 @@ async function handleUpdateApi(request, env, ctx) {
         const accountId = sysConfig.cfAccountId;
         const apiToken = sysConfig.cfApiToken;
         const workerName = sysConfig.cfWorkerName;
-        const repo = (sysConfig.githubRepo || "itsyebekhe/nahan").replace(/https?:\/\/github\.com\//, '').trim();
+        const repo = (sysConfig.githubRepo || "PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree").replace(/https?:\/\/github\.com\//, '').trim();
 
         if (data.action === "check") {
             let remoteVer = null;
@@ -6819,7 +6831,7 @@ function getDashboardUI(hasDB) {
               const bindingNames = uniqueBindings.map(b => b.name);
               
               const finalLoaderCode = rawImportsStr + '\\n\\n' +
-                  '// Nahan Gateway - Obfuscated Loader Context (v2.5.4.2 Optimized)\\n' +
+                  '// POMP NET MOHAMMAD - Obfuscated Loader Context (v2.5.4.2 Optimized)\\n' +
                   'const _0xNahanPayload = "' + hexOutput + '";\\n' +
                   'const _0xNahanKey = ' + randKey + ';\\n\\n' +
                   'const _0xNahanBytes = new Uint8Array((_0xNahanPayload.match(/.{1,2}/g) || []).map(x => parseInt(x, 16) ^ _0xNahanKey));\\n' +
@@ -6833,7 +6845,7 @@ function getDashboardUI(hasDB) {
           const CURRENT_VERSION = "${CURRENT_VERSION}";
           const i18n = {
               en: {
-                  title: "Nahan Gateway", pass_ph: "Master Key", login_btn: "Authenticate", err_pass: "Access Denied", missing_db: "⚠️ IOT_DB namespace missing! Settings won't save.",
+                  title: "POMP NET MOHAMMAD", pass_ph: "Master Key", login_btn: "Authenticate", err_pass: "Access Denied", missing_db: "⚠️ IOT_DB namespace missing! Settings won't save.",
                   logout: "Disconnect", tab_overview: "Overview", tab_info: "Endpoints", tab_status: "Metrics", tab_settings: "System", tab_adv: "Advanced", tab_logs: "Activity Logs",
                   qr_title: "Direct Stream Link", badge_multi: "Dual-Core Multiplexed", copy: "Copy", copied: "Copied to clipboard!", sync_link: "Cloud Sync URL", active_id: "Hardware ID",
                   stat_ip: "Origin IP", stat_dc: "Edge Node", stat_loc: "Data Region",
