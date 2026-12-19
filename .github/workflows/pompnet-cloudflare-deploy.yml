@@ -63,10 +63,7 @@ jobs:
           test "$CODE" = "200"
           node -e 'const x=JSON.parse(require("fs").readFileSync("/tmp/pompnet-isolated-runtime.json","utf8")); if(x.ok!==true || x.runtime!=="alive") process.exit(1);'
           echo "===== Deployed panel Worker settings (non-secret metadata) ====="
-          curl --silent --show-error --fail \\
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \\
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pomp-net-mohammad/settings" \\
-            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s); if(!x.success){console.log(JSON.stringify(x.errors));process.exit(1)} const r=x.result||{}; console.log(JSON.stringify({compatibility_date:r.compatibility_date,compatibility_flags:r.compatibility_flags,usage_model:r.usage_model,logpush:r.logpush,placement:r.placement,limits:r.limits},null,2));});'
+          curl --silent --show-error --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pomp-net-mohammad/settings" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s); if(!x.success){console.log(JSON.stringify(x.errors));process.exit(1)} const r=x.result||{}; console.log(JSON.stringify({compatibility_date:r.compatibility_date,compatibility_flags:r.compatibility_flags,usage_model:r.usage_model,logpush:r.logpush,placement:r.placement,limits:r.limits},null,2));});'
 
       - name: Deploy Worker and configured D1 binding
         uses: cloudflare/wrangler-action@v4
