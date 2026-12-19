@@ -1,0 +1,8 @@
+name = "pomp-net-mohammad-panel-import-check"
+main = "_pompnet_panel_import_diagnostic.js"
+compatibility_date = "2024-03-01"
+
+[[d1_databases]]
+binding = "IOT_DB"
+database_name = "iot_db"
+database_id = "27f191e6-d8d8-49ce-b2ac-b8b9be5fa368"
