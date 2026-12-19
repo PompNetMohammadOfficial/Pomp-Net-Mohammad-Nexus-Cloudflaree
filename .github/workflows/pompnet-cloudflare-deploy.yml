@@ -74,8 +74,16 @@ jobs:
           set -euo pipefail
           npx wrangler deploy --config wrangler.module-init-probe.toml
           URL="https://pomp-net-mohammad-module-init-probe.mobailebartar-app179.workers.dev"
-          CODE=$(curl --silent --show-error --max-time 15 -o /tmp/pompnet-module-init-probe.txt -w '%{http_code}' "$URL" || true)
-          echo "Top-level declaration probe HTTP status: $CODE"
+          CODE=000
+          for attempt in $(seq 1 12); do
+            CODE=$(curl --silent --show-error --max-time 15 -o /tmp/pompnet-module-init-probe.txt -w '%{http_code}' "$URL" || true)
+            echo "Top-level declaration probe attempt $attempt HTTP status: $CODE"
+            if [ "$CODE" = "200" ] && grep -q "POMP_NET_MODULE_INIT_OK" /tmp/pompnet-module-init-probe.txt; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Top-level declaration probe final HTTP status: $CODE"
           cat /tmp/pompnet-module-init-probe.txt 2>/dev/null || true
           test "$CODE" = "200"
           grep -q "POMP_NET_MODULE_INIT_OK" /tmp/pompnet-module-init-probe.txt
