@@ -65,6 +65,21 @@ jobs:
           echo "===== Deployed panel Worker settings (non-secret metadata) ====="
           curl --silent --show-error --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pomp-net-mohammad/settings" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s); if(!x.success){console.log(JSON.stringify(x.errors));process.exit(1)} const r=x.result||{}; console.log(JSON.stringify({compatibility_date:r.compatibility_date,compatibility_flags:r.compatibility_flags,usage_model:r.usage_model,logpush:r.logpush,placement:r.placement,limits:r.limits},null,2));});'
 
+      - name: Test top-level declarations without panel request handler
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --config wrangler.module-init-probe.toml
+          URL="https://pomp-net-mohammad-module-init-probe.mobailebartar-app179.workers.dev"
+          CODE=$(curl --silent --show-error --max-time 15 -o /tmp/pompnet-module-init-probe.txt -w '%{http_code}' "$URL" || true)
+          echo "Top-level declaration probe HTTP status: $CODE"
+          cat /tmp/pompnet-module-init-probe.txt 2>/dev/null || true
+          test "$CODE" = "200"
+          grep -q "POMP_NET_MODULE_INIT_OK" /tmp/pompnet-module-init-probe.txt
+
       - name: Test original panel module initialization in an isolated Worker
         shell: bash
         env:
