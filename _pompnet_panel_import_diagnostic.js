@@ -1,7 +1,7 @@
 export default {
   async fetch() {
     try {
-      const panelModule = await import("./_worker.js");
+      const panelModule = await import("./_pompnet_worker_no_sockets_probe.js");
       const panelWorker = panelModule?.default;
       const panelFetchAvailable = typeof panelWorker?.fetch === "function";
       return new Response(JSON.stringify({
