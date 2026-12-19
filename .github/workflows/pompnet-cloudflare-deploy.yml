@@ -1,0 +1,193 @@
+name: POMP NET MOHAMMAD Cloudflare Deploy
+# Deploy and verify the original Nahan-compatible Worker runtime.
+
+on:
+  push:
+    branches:
+      - pompnet-mohammad-brand-ui
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pompnet-mohammad-cloudflare-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy-worker:
+    name: Deploy isolated POMP NET Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+      - name: Validate Worker syntax
+        run: node --check _worker.js
+      - name: Preflight Worker startup locally before production deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 --persist-to /tmp/pompnet-wrangler-state > /tmp/pompnet-local-worker.log 2>&1 &
+          DEV_PID=$!
+          trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
+          CODE=000
+          for attempt in $(seq 1 30); do
+            CODE=$(curl --silent --show-error --max-time 2 -o /tmp/pompnet-local-health.json -w '%{http_code}' http://127.0.0.1:8787/__pompnet_health 2>/dev/null || true)
+            if [ "$CODE" = "200" ]; then break; fi
+            if ! kill -0 "$DEV_PID" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          echo "Local Worker health HTTP status: $CODE"
+          cat /tmp/pompnet-local-health.json 2>/dev/null || true
+          echo "===== Local Worker startup log ====="
+          cat /tmp/pompnet-local-worker.log
+          test "$CODE" = "200"
+
+      - name: Isolate Cloudflare account runtime from panel bundle
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --config wrangler.diagnostic.toml
+          DIAGNOSTIC_URL="https://pomp-net-mohammad-runtime-check.mobailebartar-app179.workers.dev"
+          CODE=000
+          for attempt in $(seq 1 8); do
+            CODE=$(curl --silent --show-error --max-time 8 -o /tmp/pompnet-isolated-runtime.json -w '%{http_code}' "$DIAGNOSTIC_URL" || true)
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 2
+          done
+          echo "Isolated Cloudflare Worker HTTP status: $CODE"
+          cat /tmp/pompnet-isolated-runtime.json 2>/dev/null || true
+          test "$CODE" = "200"
+          node -e 'const x=JSON.parse(require("fs").readFileSync("/tmp/pompnet-isolated-runtime.json","utf8")); if(x.ok!==true || x.runtime!=="alive") process.exit(1);'
+          echo "===== Deployed panel Worker settings (non-secret metadata) ====="
+          curl --silent --show-error --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/pomp-net-mohammad/settings" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s); if(!x.success){console.log(JSON.stringify(x.errors));process.exit(1)} const r=x.result||{}; console.log(JSON.stringify({compatibility_date:r.compatibility_date,compatibility_flags:r.compatibility_flags,usage_model:r.usage_model,logpush:r.logpush,placement:r.placement,limits:r.limits},null,2));});'
+
+      - name: Test top-level declarations without panel request handler
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --config wrangler.module-init-probe.toml
+          URL="https://pomp-net-mohammad-module-init-probe.mobailebartar-app179.workers.dev"
+          CODE=000
+          for attempt in $(seq 1 12); do
+            CODE=$(curl --silent --show-error --max-time 15 -o /tmp/pompnet-module-init-probe.txt -w '%{http_code}' "$URL" || true)
+            echo "Top-level declaration probe attempt $attempt HTTP status: $CODE"
+            if [ "$CODE" = "200" ] && grep -q "POMP_NET_MODULE_INIT_OK" /tmp/pompnet-module-init-probe.txt; then
+              break
+            fi
+            sleep 5
+          done
+          echo "Top-level declaration probe final HTTP status: $CODE"
+          cat /tmp/pompnet-module-init-probe.txt 2>/dev/null || true
+          test "$CODE" = "200"
+          grep -q "POMP_NET_MODULE_INIT_OK" /tmp/pompnet-module-init-probe.txt
+
+      - name: Import full panel module without invoking its request handler
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --config wrangler.panel-import-only-diagnostic.toml
+          URL="https://pomp-net-mohammad-panel-import-only-check.mobailebartar-app179.workers.dev"
+          CODE=000
+          for attempt in $(seq 1 10); do
+            CODE=$(curl --silent --show-error --max-time 12 -o /tmp/pompnet-panel-import-only.json -w '%{http_code}' "$URL" || true)
+            echo "Full panel import-only diagnostic attempt $attempt HTTP status: $CODE"
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 3
+          done
+          echo "Full panel import-only response:"
+          cat /tmp/pompnet-panel-import-only.json 2>/dev/null || true
+          test "$CODE" = "200"
+          node -e 'const x=JSON.parse(require("fs").readFileSync("/tmp/pompnet-panel-import-only.json","utf8")); if(x.ok!==true || x.module_imported!==true) process.exit(1);'
+
+      - name: Test original panel module initialization in an isolated Worker
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --config wrangler.panel-import-diagnostic.toml
+          URL="https://pomp-net-mohammad-panel-import-check.mobailebartar-app179.workers.dev/__pompnet_module_import_check"
+          # Attach a tail to the isolated diagnostic Worker before its first request.
+          timeout 55s npx wrangler tail pomp-net-mohammad-panel-import-check --format pretty > /tmp/pompnet-panel-import-tail.log 2>&1 &
+          TAIL_PID=$!
+          sleep 8
+          CODE=000
+          for attempt in $(seq 1 10); do
+            CODE=$(curl --silent --show-error --max-time 12 -o /tmp/pompnet-panel-import.json -w '%{http_code}' "$URL" || true)
+            echo "Original panel module import diagnostic attempt $attempt HTTP status: $CODE"
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 3
+          done
+          sleep 3
+          kill "$TAIL_PID" 2>/dev/null || true
+          wait "$TAIL_PID" 2>/dev/null || true
+          echo "===== Isolated panel Worker exception tail ====="
+          cat /tmp/pompnet-panel-import-tail.log 2>/dev/null || true
+          echo "Original panel module import diagnostic final response:"
+          cat /tmp/pompnet-panel-import.json 2>/dev/null || true
+          test "$CODE" = "200"
+          node -e 'const x=JSON.parse(require("fs").readFileSync("/tmp/pompnet-panel-import.json","utf8")); if(x.ok!==true || x.panel_module_loaded!==true) process.exit(1);'
+
+      - name: Deploy Worker and configured D1 binding
+        if: ${{ false }} # Diagnostic-only run; do not touch the production Worker.
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Capture Worker exception logs for 1101 diagnosis
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
+        run: |
+          set +e
+          timeout 28s npx wrangler tail pomp-net-mohammad --format pretty > worker-tail.log 2>&1 &
+          TAIL_PID=$!
+          sleep 8
+          for attempt in 1 2 3; do
+            curl --silent --show-error --max-time 8 "$WORKER_URL/__pompnet_health" -o /tmp/pompnet-runtime-probe.txt || true
+            sleep 3
+          done
+          sleep 5
+          kill "$TAIL_PID" 2>/dev/null || true
+          wait "$TAIL_PID" 2>/dev/null || true
+          echo "===== Cloudflare Worker tail diagnostics ====="
+          if [ -s worker-tail.log ]; then cat worker-tail.log; else echo "TAIL_LOG_EMPTY: Wrangler tail produced no output"; fi
+          echo "===== Runtime probe response ====="
+          cat /tmp/pompnet-runtime-probe.txt 2>/dev/null || true
+
+      - name: Verify Worker runtime and D1 independently
+        shell: bash
+        env:
+          WORKER_URL: https://pomp-net-mohammad.mobailebartar-app179.workers.dev
+        run: |
+          set -euo pipefail
+          HTTP_CODE=000
+          for attempt in 1 2 3; do
+            HTTP_CODE=$(curl --silent --show-error --max-time 10 -o runtime.json -w '%{http_code}' "$WORKER_URL/__pompnet_health" || true)
+            if [ "$HTTP_CODE" = "200" ]; then break; fi
+            sleep 3
+          done
+          echo "Runtime probe HTTP status: $HTTP_CODE"
+          cat runtime.json 2>/dev/null || true
+          test "$HTTP_CODE" = "200"
+          node -e 'const x=JSON.parse(require("fs").readFileSync("runtime.json","utf8")); if(x.ok!==true || x.runtime!=="alive") process.exit(1);'
+          DB_CODE=$(curl --silent --show-error --max-time 10 -o db-health.json -w '%{http_code}' "$WORKER_URL/__pompnet_db_health" || true)
+          echo "D1 probe HTTP status: $DB_CODE"
+          cat db-health.json 2>/dev/null || true
+          test "$DB_CODE" = "200"
+          node -e 'const x=JSON.parse(require("fs").readFileSync("db-health.json","utf8")); if(x.ok!==true || x.database!=="connected" || x.kv_store!=="ready") process.exit(1);'

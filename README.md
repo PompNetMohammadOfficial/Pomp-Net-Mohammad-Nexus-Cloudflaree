@@ -1,12 +1,12 @@
-# Project Nahan (پروژه نهان)
+# POMP NET MOHAMMAD (پروژه پمپ نت محمد)
 
 ### The Ultimate Serverless Gateway on Cloudflare Workers
 
-**Nahan** (Persian for *Hidden/Concealed*) is a secure, lightweight, and highly customizable reverse proxy that runs entirely on the edge. It transforms your Cloudflare Worker into a powerful, obfuscated gateway using **VLESS** or **Trojan** protocols, managed via a beautiful, self-contained Web UI.
+**POMP NET MOHAMMAD** (Persian for *Hidden/Concealed*) is a secure, lightweight, and highly customizable reverse proxy that runs entirely on the edge. It transforms your Cloudflare Worker into a powerful, obfuscated gateway using **VLESS** or **Trojan** protocols, managed via a beautiful, self-contained Web UI.
 
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
-[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/itsyebekhe/nahan/blob/main/_worker.js)
+[![JavaScript](https://img.shields.io/badge/JavaScript-100%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js)
 
 > 🇮🇷 [نسخه فارسی / Persian Version](./README_FA.md)
 
@@ -14,7 +14,7 @@
 
 ## 📖 Table of Contents
 
-- [Why Nahan?](#-why-nahan)
+- [Why POMP NET MOHAMMAD?](#-why-POMP NET MOHAMMAD)
 - [Key Features](#-key-features)
 - [Prerequisites](#-prerequisites)
 - [Step-by-Step Deployment Guide](#-step-by-step-deployment-guide)
@@ -42,9 +42,9 @@
 
 ---
 
-## 🌟 Why Nahan?
+## 🌟 Why POMP NET MOHAMMAD?
 
-Nahan isn't just a proxy script — it's a complete management solution designed for **stealth**, **speed**, and **ease of use**.
+POMP NET MOHAMMAD isn't just a proxy script — it's a complete management solution designed for **stealth**, **speed**, and **ease of use**.
 
 - 🛡️ **Hidden in Plain Sight:** Unauthorized access attempts are proxied to legitimate sites (e.g., `ubuntu.com` or `docker.com`), making your gateway look like a regular website to network scanners.
 - ⚡ **Zero Server Cost:** Runs entirely on Cloudflare's free plan. No VPS, no server maintenance.
@@ -62,7 +62,7 @@ Nahan isn't just a proxy script — it's a complete management solution designed
 | 🔐 **Dual Protocol** | Switch instantly between **VLESS** (Alpha), **Trojan** (Beta), or **Both** simultaneously |
 | 📱 **QR Code Generation** | Modal-based QR codes for instant mobile client configuration |
 | 👥 **Multi-User Profiles** | Create separate profiles with unique subscription links, per-user nodes, and per-user NAT64 |
-| 🌍 **Clean IP Multiplexer** | Input a list of clean Cloudflare IPs — Nahan auto-generates configs for all of them |
+| 🌍 **Clean IP Multiplexer** | Input a list of clean Cloudflare IPs — POMP NET MOHAMMAD auto-generates configs for all of them |
 | 🌐 **NAT64 Support** | Automatic IPv4-to-NAT64-mapped IPv6 conversion with multiple prefix support |
 | ⚙️ **Real-Time Metrics** | View Origin IP, Edge Node location, and run browser-side latency diagnostics |
 | 💾 **D1 SQLite Storage** | All configuration persists in Cloudflare D1 even after code updates |
@@ -91,11 +91,11 @@ Nahan isn't just a proxy script — it's a complete management solution designed
 
 ## 🚀 Step-by-Step Deployment Guide
 
-Follow these steps to get your Nahan gateway running in under 5 minutes.
+Follow these steps to get your POMP NET MOHAMMAD gateway running in under 5 minutes.
 
 ### Step 1: Create a D1 Database
 
-Nahan stores all configuration in a Cloudflare D1 SQLite database. You must create this first.
+POMP NET MOHAMMAD stores all configuration in a Cloudflare D1 SQLite database. You must create this first.
 
 1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
 2. In the left sidebar, go to **Storage and databases** → **D1 SQLite Database**.
@@ -111,11 +111,11 @@ Nahan stores all configuration in a Cloudflare D1 SQLite database. You must crea
 
 1. In the Cloudflare Dashboard, navigate to **Workers & Pages** → **Overview**.
 2. Click **Create application** → **Create Worker**.
-3. Enter a name for your worker (e.g., `nahan-core`).
+3. Enter a name for your worker (e.g., `POMP NET MOHAMMAD-core`).
 4. Click **Deploy** to create the worker with placeholder code.
 5. On the confirmation screen, click **Edit code** to open the online editor.
 6. Select all existing placeholder code and **delete it**.
-7. Open the Nahan repository and go to [`_worker.js`](https://github.com/itsyebekhe/nahan/blob/main/_worker.js).
+7. Open the POMP NET MOHAMMAD repository and go to [`_worker.js`](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/blob/main/_worker.js).
 8. Click **Raw**, then select all and copy the full contents.
 9. Paste the copied code into the Cloudflare editor.
 10. Click **Save and Deploy**.
@@ -126,9 +126,9 @@ Nahan stores all configuration in a Cloudflare D1 SQLite database. You must crea
 
 ### Step 3: Bind the D1 Database
 
-This step connects your D1 database to the worker so Nahan can read and write its configuration.
+This step connects your D1 database to the worker so POMP NET MOHAMMAD can read and write its configuration.
 
-1. From the Workers & Pages overview, click on your worker (e.g., `nahan-core`).
+1. From the Workers & Pages overview, click on your worker (e.g., `POMP NET MOHAMMAD-core`).
 2. Go to the **Settings** tab.
 3. Scroll to the **Bindings** section and click **Add binding**.
 4. Select **D1 database** as the binding type.
@@ -138,7 +138,7 @@ This step connects your D1 database to the worker so Nahan can read and write it
 6. Click **Save**.
 7. Return to the worker overview and click **Deploy** (or **Redeploy**) to apply the binding.
 
-> ✅ Nahan can now read and write persistent configuration data.
+> ✅ POMP NET MOHAMMAD can now read and write persistent configuration data.
 
 ---
 
@@ -146,7 +146,7 @@ This step connects your D1 database to the worker so Nahan can read and write it
 
 1. From your worker's overview page, copy the worker URL — it looks like:
    ```
-   https://nahan-core.<your-subdomain>.workers.dev
+   https://pomp-net-mohammad-core.<your-subdomain>.workers.dev
    ```
 2. In a browser, navigate to:
    ```
@@ -155,7 +155,7 @@ This step connects your D1 database to the worker so Nahan can read and write it
 
    > **Note:** Visiting the root URL (`/`) or `/sync` without `/dash` intentionally shows a camouflage page (e.g., Ubuntu or Docker) to fool network scanners. This is expected behavior.
 
-3. You should see the Nahan login screen.
+3. You should see the POMP NET MOHAMMAD login screen.
 
 ---
 
@@ -168,7 +168,7 @@ This step connects your D1 database to the worker so Nahan can read and write it
 
    > ⚠️ **If you see `⚠️ IOT_DB namespace missing!`** — your D1 database binding is not set up correctly. Return to Step 3.
 
-2. You are now inside the Nahan dashboard.
+2. You are now inside the POMP NET MOHAMMAD dashboard.
 
 3. **Immediately** go to the **System** tab and:
    - Change the **Master Key** from `admin` to a strong, private passphrase.
@@ -314,7 +314,7 @@ After adjusting anything in **System** or **Advanced**:
 ## 📁 File Structure
 
 ```
-nahan/
+Pomp-Net-Mohammad-Nexus-Cloudflaree/
 ├── _worker.js       # Main Cloudflare Worker script (the entire gateway)
 ├── HELP.md          # English dashboard walkthrough
 ├── HELP_FA.md       # Persian (فارسی) dashboard walkthrough
@@ -331,7 +331,7 @@ nahan/
 > The D1 database is not bound to your worker. Go back to Step 3, add the `IOT_DB` D1 binding, and redeploy.
 
 **Q: My worker's root URL shows a random website instead of the dashboard.**
-> This is intentional — Nahan camouflages itself. Always use `https://<your-worker-domain>/sync/dash`.
+> This is intentional — POMP NET MOHAMMAD camouflages itself. Always use `https://<your-worker-domain>/sync/dash`.
 
 **Q: I changed the API Route and can't find the dashboard anymore.**
 > Your dashboard moved to `https://<your-worker-domain>/<new-route>/dash`. If you've forgotten the route, check the D1 database via the Cloudflare Dashboard → **D1** → your database → browse the `kv_store` table.
@@ -343,7 +343,7 @@ nahan/
 > ```
 > You can also `UPDATE` or `DELETE` the row to reset it.
 
-**Q: How do I update to a newer version of Nahan?**
+**Q: How do I update to a newer version of POMP NET MOHAMMAD?**
 > Repeat Step 2: open the Worker code editor, replace the code with the latest `_worker.js`, and save. Your D1 configuration is preserved.
 
 **Q: How many requests can I handle on the free tier?**
@@ -372,6 +372,6 @@ This project is licensed under the **MIT License**. See the [LICENSE](./LICENSE)
 
 Made with ❤️ by the Open Source Community
 
-[⭐ Star this repo](https://github.com/itsyebekhe/nahan) · [🐛 Report a bug](https://github.com/itsyebekhe/nahan/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
+[⭐ Star this repo](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree) · [🐛 Report a bug](https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad-Nexus-Cloudflaree/issues) · [🇮🇷 نسخه فارسی](./README_FA.md)
 
 </div>

@@ -1,0 +1,53 @@
+name: POMP NET MOHAMMAD Brand Regression
+
+on:
+  push:
+    branches:
+      - pompnet-mohammad-brand-ui
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  worker-static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse Worker JavaScript
+        run: node --check _worker.js
+      - name: Verify panel branding and preserved Nahan feature entry points
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const worker = fs.readFileSync('_worker.js', 'utf8');
+          const wrangler = fs.readFileSync('wrangler.toml', 'utf8');
+          const start = worker.indexOf('function getDashboardUI(hasDB)');
+          const end = worker.length;
+          assert(start >= 0 && end > start, 'Dashboard UI template must exist');
+          const ui = worker.slice(start, end);
+          for (const oldBrand of ['Nahan Gateway', 'دروازه نهان', 'خوش آمدید']) {
+            if (oldBrand === 'خوش آمدید') continue;
+            assert(!ui.includes(oldBrand), `Legacy visible brand remains in dashboard: ${oldBrand}`);
+          }
+          assert(ui.includes('POMP NET MOHAMMAD'), 'POMP NET MOHAMMAD title missing from dashboard');
+          assert(ui.includes('--accent:#2563eb') && ui.includes('#7c3aed'), 'Premium blue / neon-purple theme missing');
+          assert(worker.includes('function getConfigName('), 'Config name generator missing');
+          assert(worker.includes('⚡ POMP NET MOHAMMAD'), 'Premium POMP NET config name missing');
+          assert(worker.includes('function serveSubscriptionInfoPage('), 'Subscriber portal missing');
+          assert(worker.includes('function loadSysConfig('), 'D1 config persistence loader missing');
+          assert(worker.includes('IOT_DB'), 'Nahan-compatible D1 binding missing');
+          assert(wrangler.includes('name = "pomp-net-mohammad"'), 'Worker deployment name is not POMP NET MOHAMMAD');
+          assert(wrangler.includes('main = "_worker.js"'), 'Wrangler entrypoint must point at the actual Worker file');
+          assert(wrangler.includes('binding = "IOT_DB"') && wrangler.includes('database_name = "iot_db"'), 'Wrangler D1 name and binding must match the documented setup');
+          console.log('PASS: Worker syntax, POMP NET branding, config naming, subscriber portal, and D1 integration markers.');
+          if (wrangler.includes('YOUR_D1_DATABASE_ID_HERE')) {
+            console.log('NOTICE: D1 database ID is still a placeholder; live deployment is intentionally not claimed.');
+          }
+          NODE

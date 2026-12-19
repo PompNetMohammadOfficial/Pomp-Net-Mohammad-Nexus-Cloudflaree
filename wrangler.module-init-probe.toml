@@ -1,0 +1,4 @@
+name = "pomp-net-mohammad-module-init-probe"
+main = "_pompnet_module_init_probe.js"
+compatibility_date = "2024-03-01"
+compatibility_flags = ["allow_eval_during_startup"]

@@ -1,0 +1,4 @@
+name = "pomp-net-mohammad-panel-import-only-check"
+main = "_pompnet_panel_import_only_diagnostic.js"
+compatibility_date = "2024-03-01"
+compatibility_flags = ["allow_eval_during_startup"]
