@@ -74,6 +74,10 @@ jobs:
           set -euo pipefail
           npx wrangler deploy --config wrangler.panel-import-diagnostic.toml
           URL="https://pomp-net-mohammad-panel-import-check.mobailebartar-app179.workers.dev"
+          # Attach a tail to the isolated diagnostic Worker before its first request.
+          timeout 55s npx wrangler tail pomp-net-mohammad-panel-import-check --format pretty > /tmp/pompnet-panel-import-tail.log 2>&1 &
+          TAIL_PID=$!
+          sleep 8
           CODE=000
           for attempt in $(seq 1 10); do
             CODE=$(curl --silent --show-error --max-time 12 -o /tmp/pompnet-panel-import.json -w '%{http_code}' "$URL" || true)
@@ -81,6 +85,11 @@ jobs:
             if [ "$CODE" = "200" ]; then break; fi
             sleep 3
           done
+          sleep 3
+          kill "$TAIL_PID" 2>/dev/null || true
+          wait "$TAIL_PID" 2>/dev/null || true
+          echo "===== Isolated panel Worker exception tail ====="
+          cat /tmp/pompnet-panel-import-tail.log 2>/dev/null || true
           echo "Original panel module import diagnostic final response:"
           cat /tmp/pompnet-panel-import.json 2>/dev/null || true
           test "$CODE" = "200"
