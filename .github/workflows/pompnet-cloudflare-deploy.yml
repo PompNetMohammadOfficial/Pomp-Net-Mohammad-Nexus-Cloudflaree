@@ -96,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           npx wrangler deploy --config wrangler.panel-import-diagnostic.toml
-          URL="https://pomp-net-mohammad-panel-import-check.mobailebartar-app179.workers.dev"
+          URL="https://pomp-net-mohammad-panel-import-check.mobailebartar-app179.workers.dev/__pompnet_module_import_check"
           # Attach a tail to the isolated diagnostic Worker before its first request.
           timeout 55s npx wrangler tail pomp-net-mohammad-panel-import-check --format pretty > /tmp/pompnet-panel-import-tail.log 2>&1 &
           TAIL_PID=$!
